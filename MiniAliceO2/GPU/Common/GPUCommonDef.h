@@ -1,4 +1,4 @@
-// https://github.com/AliceO2Group/AliceO2/blob/dev/GPU/Common/GPUCommonDef.h (2026-10-12)
+// https://github.com/AliceO2Group/AliceO2/blob/dev/GPU/Common/GPUCommonDef.h (2026-11-27)
 
 // Copyright 2019-2020 CERN and copyright holders of ALICE O2.
 // See https://alice-o2.web.cern.ch/copyright for details of the copyright holders.
@@ -99,6 +99,12 @@
   #else
     #define GPUCA_DETERMINISTIC_CODE(det, indet) indet // otherwise the fast default code path
   #endif
+#endif
+
+#ifdef GPUCA_GPUCODE // Macros, not functions: the arguments contain code that exists only on the CPU
+#define GPUCA_IGNORE_ON_GPU(...)
+#else
+#define GPUCA_IGNORE_ON_GPU(...) __VA_ARGS__
 #endif
 
 // API Definitions for GPU Compilation

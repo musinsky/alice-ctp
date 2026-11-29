@@ -1,4 +1,4 @@
-# 2026-11-26
+# 2026-11-29
 
 # cmake -S . -B build/ # -DWITH_BunchFilling_cxx=OFF # -Wdev -Wdeprecated --warn-uninitialized
 # cmake --build build/ --verbose
@@ -18,11 +18,13 @@ include_directories(
   ${CMAKE_CURRENT_SOURCE_DIR}/DataFormats/common/include
   ${CMAKE_CURRENT_SOURCE_DIR}/Common/Constants/include
   ${CMAKE_CURRENT_SOURCE_DIR}/Common/Types/include
-  ${CMAKE_CURRENT_SOURCE_DIR}/GPU/Common)
+  ${CMAKE_CURRENT_SOURCE_DIR}/GPU/Common
+)
 
 set(DICT_HDRS
-    ${CMAKE_CURRENT_SOURCE_DIR}/DataFormats/Parameters/include/DataFormatsParameters/GRPLHCIFData.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/DataFormats/common/include/CommonDataFormat/BunchFilling.h)
+  ${CMAKE_CURRENT_SOURCE_DIR}/DataFormats/Parameters/include/DataFormatsParameters/GRPLHCIFData.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/DataFormats/common/include/CommonDataFormat/BunchFilling.h
+)
 
 ROOT_GENERATE_DICTIONARY(G__${PROJECT_NAME} ${DICT_HDRS} LINKDEF ${CMAKE_CURRENT_SOURCE_DIR}/LinkDef.h)
 
@@ -70,7 +72,8 @@ add_custom_target(
     -E
     copy_directory_if_different
     ${CMAKE_CURRENT_SOURCE_DIR}/GPU/Common
-    ${MAO2_INCLUDE_DIR}/GPU
-  VERBATIM)
+    ${MAO2_INCLUDE_DIR} # ${MAO2_INCLUDE_DIR}/GPU
+  VERBATIM
+)
 
 add_dependencies(${PROJECT_NAME} custom_copy_headers)
