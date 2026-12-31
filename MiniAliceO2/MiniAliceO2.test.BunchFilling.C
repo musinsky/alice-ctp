@@ -1,6 +1,8 @@
 // 2026-11-29
 // https://github.com/AliceO2Group/AliceO2/blob/dev/macro/CreateBCPattern.C
 // https://github.com/AliceO2Group/AliceO2/blob/dev/macro/CreateGRPLHCIFObject.C
+//
+// https://alice-talk.web.cern.ch/t/access-to-lhc-filling-scheme/1073
 
 // root [0] .x MiniAliceO2.test.BunchFilling.C
 // root [1] .L MiniAliceO2.test.BunchFilling.C++
