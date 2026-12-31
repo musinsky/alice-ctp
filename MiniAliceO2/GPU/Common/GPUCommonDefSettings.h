@@ -1,4 +1,4 @@
-// https://github.com/AliceO2Group/AliceO2/blob/dev/GPU/Common/GPUCommonDefSettings.h (2025-01-17)
+// https://github.com/AliceO2Group/AliceO2/blob/dev/GPU/Common/GPUCommonDefSettings.h (2026-12-01)
 
 // Copyright 2019-2020 CERN and copyright holders of ALICE O2.
 // See https://alice-o2.web.cern.ch/copyright for details of the copyright holders.
@@ -23,8 +23,6 @@
 #ifndef GPUCOMMONDEF_H
   #error Please include GPUCommonDef.h!
 #endif
-
-//#define GPUCA_OPENCL_CLANG_C11_ATOMICS     // Use C11 atomic instead of old style atomics for OpenCL C++ in clang (OpenCL 2.2 C++ will use C++11 atomics irrespectively)
 
 //#define GPUCA_CUDA_NO_CONSTANT_MEMORY          // Do not use constant memory for CUDA
 //#define GPUCA_HIP_NO_CONSTANT_MEMORY           // Do not use constant memory for HIP
